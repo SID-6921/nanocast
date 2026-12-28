@@ -83,6 +83,8 @@ def main():
     ap.add_argument("--out", help="save the forecast (2 m temperature, 10 m wind, pressure, rain) to this .npz")
     ap.add_argument("--local", help="read the model files from this folder instead of Hugging Face")
     args = ap.parse_args()
+    if args.lat is not None and not (-90.0 <= args.lat <= 90.0):
+        ap.error(f"--lat must be between -90 and 90 (got {args.lat})")
 
     cfg = json.load(open(get("config.json", args.local)))
     stats = json.load(open(get(cfg["stats_file"], args.local)))
